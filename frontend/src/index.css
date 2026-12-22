@@ -90,3 +90,18 @@ input, select { font: inherit; padding: 10px 12px; border: 1px solid var(--borde
 
 .actionbar { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
   margin-top: 16px; padding: 12px var(--gutter); background: var(--surface); border-top: 1px solid var(--border); }
+.banner-ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); border: 1px solid var(--ok); }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.pay-methods { margin: 16px 0; display: grid; gap: 12px; }
+.pay-methods legend { padding: 0 6px; }
+.radio { display: flex; align-items: center; gap: 8px; }
+.radio input { width: auto; }
+.booking-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--gutter); }
+.booking-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.booking-head h2 { font-size: 1.1rem; margin: 0; }
+.confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.balance { font-size: 2rem; font-weight: 700; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+.pill-confirmed { color: var(--ok); border-color: var(--ok); }
+.pill-failed { color: var(--danger); border-color: var(--danger); }
+.pill-pending_payment { color: var(--warn); border-color: var(--warn); }
+@media (max-width: 480px) { .seat { width: 38px; height: 38px; } .hold-list li { grid-template-columns: 1fr auto; } }

@@ -70,10 +70,13 @@ export interface RequestOptions {
     /** Public endpoints (login/register) must not send a stale token or trigger the 401 redirect. */
     auth?: boolean
     signal?: AbortSignal
+
+    /** Statuses whose body is a normal result, not an error (e.g. 402 = card declined). */
+    acceptStatuses?: number[]
 }
 
 export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T> {
-    const { method = 'GET', body, idempotencyKey, auth = true, signal } = opts
+    const { method = 'GET', body, idempotencyKey, auth = true, signal, acceptStatuses } = opts
     const headers: Record<string, string> = { Accept: 'application/json' }
     if (body !== undefined) headers['Content-Type'] = 'application/json'
     if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey
@@ -109,6 +112,11 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
         if (res.status === 204) return undefined as T
         const text = await res.text()
         return (text ? JSON.parse(text) : undefined) as T
+    }
+
+// Accept explicitly allowed non-2xx responses as normal results
+    if (acceptStatuses?.includes(res.status)) {
+        return (await res.json()) as T
     }
 
     let err: ApiErrorBody | null = null

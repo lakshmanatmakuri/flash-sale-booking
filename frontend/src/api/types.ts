@@ -81,3 +81,60 @@ export interface Hold {
     expiresAt: string
     renewalCount: number
 }
+export type PaymentMethod = 'CARD' | 'WALLET'
+export type PaymentStatus = 'PENDING' | 'UNKNOWN' | 'SUCCEEDED' | 'FAILED' | 'REFUND_PENDING' | 'REFUNDED'
+
+export interface PayRequest {
+    holdIds: string[]
+    method: PaymentMethod
+    paymentMethodToken?: string
+}
+
+export interface PaymentResponse {
+    paymentId: string
+    bookingId: string
+    status: PaymentStatus
+    amount: number
+    currency: string
+    failureCode: string | null
+    createdAt: string
+}
+
+export type BookingStatus = 'PENDING_PAYMENT' | 'CONFIRMED' | 'FAILED' | 'CANCELLED'
+
+export interface BookingItem {
+    eventSeatId: string
+    price: number
+    status: 'PENDING' | 'CONFIRMED' | 'RELEASED'
+}
+
+export interface Booking {
+    id: string
+    eventId: string
+    status: BookingStatus
+    totalAmount: number
+    currency: string
+    createdAt: string
+    confirmedAt: string | null
+    items: BookingItem[]
+}
+
+export interface CancellationResult {
+    bookingId: string
+    bookingStatus: string
+    refundId: string | null
+    refundStatus: string          // SUCCEEDED | REQUESTED | UNKNOWN | FAILED
+    amount: number
+    currency: string
+    replayed: boolean
+}
+
+export interface Wallet { balance: number; currency: string }
+
+export interface TopUpResult {
+    status: 'CREDITED' | 'DECLINED' | 'PENDING'
+    transactionId: string | null
+    amount: number
+    balance: number | null
+    replayed: boolean
+}
